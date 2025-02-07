@@ -1,0 +1,45 @@
+{% extends './main.html' %}
+{% load static %}
+
+{% block content %}
+    <div class="left col-9">
+        <div class="top">
+            <h1>Dashboard</h1>
+            <p>Welcome <span style="text-transform: capitalize"><b>{{ user.get_username }}</b></span></p>
+        </div>
+        <div class="middle">
+            <div class="pricard">
+                <div class="profile">
+                    
+                </div>
+                <div class="activity">
+
+                </div>
+            </div>
+        </div>
+
+        <div class="bottom">
+            <h3>Guidelines for scoring: </h3>
+                <p>1. Go to Participants option on the left side menu.</p>
+                <p>2. Press Judge button on the startup to start scoring.</p>
+                <p>3. On the judging pane, on left side, ppt of the startup is presented, you can use arrow keys below ppt to move slide forward or backward.</p>
+                <p>4. On the judging pane, on right side there are total 9 parameters, click the '>' arrow to go to next parameters.</p>
+                <p>5. Move the slider to score.</p>
+                <p>6. Once you have done scoring of all parameters, click the submit button.</p>
+                <p>7. Once submitted, you'll go back to Participants section to judge the next startup.</p>
+        </div>
+
+        <div class="bottom">
+            <h3>Guidelines for judging: </h3>
+                <p>1. Ask insightful questions to gauge the depth of the startup's understanding of its market and challenges. 
+                Also, kindly encourage open and candid responses during Q&A sessions.</p>
+                <p> 2. Adhere to the allocated time for each startup's presentation and Q&A (10+5 minutes respectively). 
+                     This ensures a fair and consistent evaluation process for all participants.</p>
+                   <p>3. Collaborate with fellow judges to ensure a comprehensive evaluation.
+                    You can discuss differing opinions to arrive at a fair and well-rounded decision.
+                    </p>
+                
+        </div>
+    </div>
+    
+{% endblock content %}

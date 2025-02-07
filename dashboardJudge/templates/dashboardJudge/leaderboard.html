@@ -1,0 +1,119 @@
+{% extends './main.html' %}
+{% block content %}
+<div class="col-10">
+    <h2>Track-wise Leaderboard</h2>
+</div>
+
+{% for track, participants in track_wise_leaderboard.items %}
+    <div class="top col-10">
+        <h3>Track: {{ track }}</h3>
+    </div>
+    <div class="middle col-10">
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">Rank</th>
+                    <th scope="col">Startup Name</th>
+                    <th scope="col">Raw Score</th>
+                    <th scope="col">Normalized Score</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for participant in participants %}
+                    <tr>
+                        <td data-label="Rank">{{ forloop.counter }}</td>
+                        <td data-label="Startup Name">{{ participant.participant__user__username }}</td>
+                        <td data-label="Raw Score">{{ participant.aggregated_score }}</td>
+                        <td data-label="Normalized Score">{{ participant.normalized_score }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endfor %}
+
+<div class="col-10">
+    <h2>Panel-wise Leaderboard</h2>
+</div>
+
+<div class="top col-10">
+    <h3>Panel 1</h3>
+</div>
+<div class="middle col-10">
+    <table>
+        <thead>
+            <tr>
+                <th scope="col">Rank</th>
+                <th scope="col">Startup Name</th>
+                <th scope="col">Raw Score</th>
+                <th scope="col">Normalized Score</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for participant in panel_1_leaderboard %}
+                <tr>
+                    <td data-label="Rank">{{ forloop.counter }}</td>
+                    <td data-label="Startup Name">{{ participant.participant__user__username }}</td>
+                    <td data-label="Raw Score">{{ participant.aggregated_score }}</td>
+                    <td data-label="Normalized Score">{{ participant.normalized_score }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="top col-10">
+    <h3>Panel 2</h3>
+</div>
+<div class="middle col-10">
+    <table>
+        <thead>
+            <tr>
+                <th scope="col">Rank</th>
+                <th scope="col">Startup Name</th>
+                <th scope="col">Raw Score</th>
+                <th scope="col">Normalized Score</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for participant in panel_2_leaderboard %}
+                <tr>
+                    <td data-label="Rank">{{ forloop.counter }}</td>
+                    <td data-label="Startup Name">{{ participant.participant__user__username }}</td>
+                    <td data-label="Raw Score">{{ participant.aggregated_score }}</td>
+                    <td data-label="Normalized Score">{{ participant.normalized_score }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="col-10">
+    <h2>Most Innovative Startups</h2>
+</div>
+<div class="middle col-10">
+    <table>
+        <thead>
+            <tr>
+                <th scope="col">Rank</th>
+                <th scope="col">Startup Name</th>
+                <th scope="col">Track</th>
+                <th scope="col">Innovation Score</th>
+                <th scope="col">Normalized Innovation Score</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for participant in innovation_leaderboard %}
+                <tr>
+                    <td data-label="Rank">{{ forloop.counter }}</td>
+                    <td data-label="Startup Name">{{ participant.username }}</td>
+                    <td data-label="Track">{{ participant.track }}</td>
+                    <td data-label="Innovation Score">{{ participant.innovation_score }}</td>
+                    <td data-label="Normalized Innovation Score">{{ participant.normalized_innovation_score }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock content %}
