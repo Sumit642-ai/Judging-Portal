@@ -27,7 +27,7 @@ SECRET_KEY = 'django-insecure-$ehhph2%0&^r4qaa7y$+c8jew#$tot*ltkx8pn_6qgm-8ez#y&
 DEBUG = True
 
 ALLOWED_HOSTS = ["judge.ecell-iitkgp.org", "127.0.0.1", "*"]
-
+CSRF_TRUSTED_ORIGINS = ['https://judge.ecell-iitkgp.org']
 
 # Application definition
 
