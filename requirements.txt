@@ -40,4 +40,5 @@ virtualenv==20.25.0
 gunicorn
 pymysql
 psycopg2
+whitenoise
 
