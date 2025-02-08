@@ -173,6 +173,59 @@ def leaderboard(request):
     innovation_leaderboard = normalize_innovation(innovation_scores_list)
     innovation_leaderboard.sort(key=lambda x: x['normalized_innovation_score'], reverse=True)
 
+    # Function to compute average normalized scores
+    def compute_avg_scores(entries, key_name='normalized_score'):
+        aggregated_scores = defaultdict(lambda: {'count': 0, 'total': 0, 'entry': None})
+
+        for entry in entries:
+            user_id = entry['participant__user_id']
+            if user_id not in aggregated_scores:
+                aggregated_scores[user_id]['entry'] = entry.copy()  # Copy initial entry
+
+            aggregated_scores[user_id]['total'] += entry[key_name]
+            aggregated_scores[user_id]['count'] += 1
+
+        # Compute average scores
+        averaged_scores = []
+        for user_id, data in aggregated_scores.items():
+            avg_score = data['total'] / data['count']
+            data['entry'][key_name] = round(avg_score, 2)  # Update with averaged score
+            averaged_scores.append(data['entry'])
+
+        return sorted(averaged_scores, key=lambda x: x[key_name], reverse=True)
+
+    # Process each leaderboard with averaging
+    for track in track_wise_leaderboard:
+        track_wise_leaderboard[track] = compute_avg_scores(track_wise_leaderboard[track])
+
+    panel_1_scores = compute_avg_scores(panel_1_scores)
+    panel_2_scores = compute_avg_scores(panel_2_scores)
+
+    # Function to compute average for innovation leaderboard
+    def compute_avg_innovation(innovation_scores):
+        aggregated_innovation = defaultdict(lambda: {'count': 0, 'total': 0, 'entry': None})
+
+        for entry in innovation_scores:
+            user_id = entry['user_id']
+            if user_id not in aggregated_innovation:
+                aggregated_innovation[user_id]['entry'] = entry.copy()
+
+            aggregated_innovation[user_id]['total'] += entry['normalized_innovation_score']
+            aggregated_innovation[user_id]['count'] += 1
+
+        # Compute average scores
+        avg_innovation_scores = []
+        for user_id, data in aggregated_innovation.items():
+            avg_score = data['total'] / data['count']
+            data['entry']['normalized_innovation_score'] = round(avg_score, 2)
+            avg_innovation_scores.append(data['entry'])
+
+        return sorted(avg_innovation_scores, key=lambda x: x['normalized_innovation_score'], reverse=True)
+
+    innovation_leaderboard = compute_avg_innovation(innovation_leaderboard)
+
+    print(track_wise_leaderboard, panel_1_scores, panel_2_scores, innovation_leaderboard)
+
     context = {
         'track_wise_leaderboard': track_wise_leaderboard,
         'panel_1_leaderboard': panel_1_scores,
