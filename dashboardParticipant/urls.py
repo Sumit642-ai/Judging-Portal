@@ -20,7 +20,3 @@ urlpatterns = [
     path('login/', CustomLoginView.as_view(template_name='customUser/login.html',), name='participant_login'),
 
 ]
-
-# Add this pattern to serve media files during development
-if settings.DEBUG:
-    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
